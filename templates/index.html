@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stock Prediction</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <h1 class="brand">Stock Prediction</h1>
+    <form id="tickerForm" class="search" autocomplete="off">
+      <label class="visually-hidden" for="tickerInput">Ticker symbol</label>
+      <input id="tickerInput" name="ticker" type="text" placeholder="Enter ticker, e.g. AAPL"
+             maxlength="10" spellcheck="false" autocomplete="off">
+      <button id="predictBtn" type="submit">Predict</button>
+    </form>
+  </div>
+  <nav class="quick-row" aria-label="Quick select tickers">
+    <span class="quick-label">Quick select</span>
+    <div class="quick-links">
+      <a href="#" data-symbol="AAPL" class="active">AAPL</a>
+      <a href="#" data-symbol="TSLA">TSLA</a>
+      <a href="#" data-symbol="MSFT">MSFT</a>
+      <a href="#" data-symbol="GOOG">GOOG</a>
+      <a href="#" data-symbol="AMZN">AMZN</a>
+    </div>
+  </nav>
+</header>
+
+<main class="page">
+  <div id="errorBar" class="error-bar" role="alert" hidden></div>
+
+  <section class="card summary" aria-label="Forecast summary">
+    <div class="metric">
+      <span class="metric-label">Current price</span>
+      <span class="metric-value" id="metricCurrent">--</span>
+      <span class="metric-note">Latest close</span>
+    </div>
+    <div class="metric">
+      <span class="metric-label">Predicted price (15D)</span>
+      <span class="metric-value" id="metricPredicted">--</span>
+      <span class="metric-note">End of forecast</span>
+    </div>
+    <div class="metric">
+      <span class="metric-label">Expected change</span>
+      <span class="metric-value" id="metricChange">--</span>
+      <span class="metric-note">Vs. current price</span>
+    </div>
+    <div class="metric">
+      <span class="metric-label">Model fit (R&sup2;)</span>
+      <span class="metric-value" id="metricFit">--</span>
+      <span class="metric-note">Linear regression</span>
+    </div>
+  </section>
+
+  <section class="card chart-card">
+    <div class="card-header">
+      <h2>Price history and forecast</h2>
+      <span class="meta" id="chartMeta">Select a ticker to run the model</span>
+    </div>
+    <div class="chart-wrap">
+      <canvas id="stockChart" role="img" aria-label="Historical and predicted stock prices"></canvas>
+    </div>
+  </section>
+
+  <section class="card table-card">
+    <div class="card-header">
+      <h2>15-day forecast</h2>
+      <span class="meta">Predicted close and daily change</span>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Date</th>
+            <th scope="col" class="num">Predicted close</th>
+            <th scope="col" class="num">Day change</th>
+          </tr>
+        </thead>
+        <tbody id="forecastBody">
+          <tr class="empty-row"><td colspan="3">Run a prediction to see the 15-day forecast.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <p class="footnote">Forecasts are generated from simulated price data with a linear regression model. For demonstration only; not investment advice.</p>
+</main>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
